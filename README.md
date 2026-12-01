@@ -2,7 +2,7 @@
 
 **Your Android APK security-testing lab on Kali Linux.**
 
-DroidPal is a Bash helper for building and operating a graphical Android Emulator on a Kali Linux workstation. It installs the Android SDK command-line tools and host dependencies, creates a configurable Android Virtual Device (AVD), and provides shortcuts for common APK security-testing tasks.
+PenDroid is a Bash helper for building and operating a graphical Android Emulator on a Kali Linux workstation. It installs the Android SDK command-line tools and host dependencies, creates a configurable Android Virtual Device (AVD), and provides shortcuts for common APK security-testing tasks.
 
 > **Status:** Early-stage helper script. It has not been tested on every Kali release, Android Emulator build, or hardware configuration. Review the script before running it and expect to troubleshoot environment-specific issues.
 
@@ -52,20 +52,20 @@ The defaults are starting points, not universal performance recommendations. Adj
 Clone the repository and enter its directory:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/DroidPal.git
-cd DroidPal
+git clone https://github.com/00xZ/PenDroid.git
+cd PenDroid
 ```
 
 Make the script executable:
 
 ```bash
-chmod +x android-pentest.sh
+chmod +x pendroid.sh
 ```
 
 Install host dependencies and Android SDK tools, then create the AVD:
 
 ```bash
-./android-pentest.sh setup
+./pendroid.sh setup
 ```
 
 The setup process uses `sudo` for package installation and adds your user to the `kvm` group. **Do not run the script itself with `sudo`.** Log out and back in (or reboot) after installation so the new group membership takes effect.
@@ -73,7 +73,7 @@ The setup process uses `sudo` for package installation and adds your user to the
 Then start the emulator:
 
 ```bash
-./android-pentest.sh start
+./pendroid.sh start
 ```
 
 The Android Emulator opens as a normal graphical window. The first boot can take several minutes.
@@ -82,28 +82,28 @@ The Android Emulator opens as a normal graphical window. The first boot can take
 
 ```bash
 # Install host dependencies and create the AVD (one-time setup)
-./android-pentest.sh setup
+./pendroid.sh setup
 
 # Start the graphical Android emulator
-./android-pentest.sh start
+./pendroid.sh start
 
 # Check connected devices and Android build details
-./android-pentest.sh status
+./pendroid.sh status
 
 # Point Android's global HTTP proxy at Burp on the Kali host
-./android-pentest.sh proxy on
+./pendroid.sh proxy on
 
 # Install an APK
-./android-pentest.sh install-apk ./app.apk
+./pendroid.sh install-apk ./app.apk
 
 # Launch an installed app by package name
-./android-pentest.sh launch com.example.app
+./pendroid.sh launch com.example.app
 
 # Open an ADB shell
-./android-pentest.sh shell
+./pendroid.sh shell
 
 # Stop the emulator
-./android-pentest.sh stop
+./pendroid.sh stop
 ```
 
 ## Commands
@@ -134,20 +134,20 @@ Run the script without arguments to display its built-in usage.
 3. Start the emulator and run:
 
    ```bash
-   ./android-pentest.sh proxy on
+   ./pendroid.sh proxy on
    ```
 
 4. Confirm the proxy is set to `10.0.2.2:8080` in Android's global proxy settings.
 5. Install the Burp CA certificate if required for your test:
 
    ```bash
-   ./android-pentest.sh cert
+   ./pendroid.sh cert
    ```
 
 By default, `cert` tries to fetch Burp's certificate from `http://127.0.0.1:8080/cert`. You can instead provide a locally saved DER or PEM certificate:
 
 ```bash
-./android-pentest.sh cert ./burp.der
+./pendroid.sh cert ./burp.der
 ```
 
 ### Certificate and Android-version limitations
@@ -161,7 +161,7 @@ The emulator is started with `-writable-system`, but writable system changes and
 Run:
 
 ```bash
-./android-pentest.sh frida
+./pendroid.sh frida
 ```
 
 The script reads the emulator's reported ABI and downloads the corresponding Frida server for the installed Frida CLI version. It then attempts to start the server as root inside the emulator.
@@ -193,8 +193,8 @@ The script supports environment-variable overrides:
 Example: create and start a differently named AVD with 8 GB RAM and 6 cores:
 
 ```bash
-RAM_MB=8192 CORES=6 AVD_NAME=Pentest_Workstation ./android-pentest.sh create
-RAM_MB=8192 CORES=6 AVD_NAME=Pentest_Workstation ./android-pentest.sh start
+RAM_MB=8192 CORES=6 AVD_NAME=Pentest_Workstation ./pendroid.sh create
+RAM_MB=8192 CORES=6 AVD_NAME=Pentest_Workstation ./pendroid.sh start
 ```
 
 Use the same `AVD_NAME` and `ADB_SERIAL` values consistently for commands operating on that emulator. If you change `ADB_SERIAL`, ensure its port matches the emulator instance you intend to use.
@@ -225,7 +225,7 @@ Log out and back in, then retry. Also verify that hardware virtualization is ena
 Run:
 
 ```bash
-./android-pentest.sh doctor
+./pendroid.sh doctor
 ```
 
 Review the log at:
@@ -253,7 +253,7 @@ For split APK packages, a single `install-apk` invocation may not be sufficient;
 
 ## Safety and responsible use
 
-DroidPal is intended for authorized Android application security testing, education, and research.
+PenDroid is intended for authorized Android application security testing, education, and research.
 
 - Test only applications, devices, accounts, and systems you own or are explicitly authorized to assess.
 - Follow the rules and scope of the applicable bug bounty or security testing program.
@@ -276,7 +276,7 @@ Issues and pull requests are welcome. When reporting a problem, include:
 - Kali version and host architecture
 - CPU and RAM configuration
 - Android Emulator version
-- Output from `./android-pentest.sh doctor`
+- Output from `./pendroid.sh doctor`
 - Relevant emulator log excerpts
 
 Remove tokens, passwords, personal data, and other sensitive information before sharing logs.
